@@ -1,0 +1,726 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Saathi – wireframes (ProdSprint 2027)</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@page { size: 1600px 1100px; margin: 0; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin:0; font-family:'Atkinson Hyperlegible','Noto Sans Devanagari',sans-serif; color:#16181D; }
+a { color:#0E5E5A; text-decoration:none; } button { font-family:inherit; }
+.page { width:1600px; height:1100px; box-sizing:border-box; padding:48px 64px; background:#F4F2EC; page-break-after:always; overflow:hidden; }
+.cover { background:#0B3B38; color:#FFFDF8; padding:96px 112px; }
+.eyebrow { font-size:18px; letter-spacing:.1em; font-weight:700; color:#8FD3CC; margin:0 0 24px; }
+.cover h1 { font-size:88px; margin:0 0 20px; }
+.lead { font-size:28px; max-width:1100px; margin:0 0 48px; line-height:1.35; }
+.rules { background:#FFFDF8; color:#16181D; border-radius:20px; padding:32px 40px; max-width:1200px; }
+.rules h2 { margin:0 0 12px; font-size:26px; color:#0E5E5A; }
+.rules li { font-size:21px; line-height:1.45; margin:4px 0; }
+.note { font-size:18px; color:#BFE6E1; margin-top:32px; }
+.ft { font-size:40px; margin:0; color:#0E5E5A; }
+.sub { font-size:22px; margin:6px 0 24px; color:#4A4F59; }
+.screens { display:flex; gap:40px; justify-content:center; }
+figure { margin:0; width:332px; }
+.phone { width:332px; height:718px; border-radius:24px; overflow:hidden; box-shadow:0 0 0 2px #D9D4C7; background:#FFFDF8; }
+.z { zoom:0.85; }
+figcaption { margin-top:12px; font-size:17px; line-height:1.35; display:flex; flex-direction:column; gap:4px; color:#4A4F59; }
+figcaption b { color:#16181D; font-size:18px; }
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+html,body{background:#52565B}
+#bar{position:fixed;top:0;left:0;right:0;height:48px;z-index:10;display:flex;align-items:center;justify-content:center;gap:12px;background:#2F3236;color:#FFF;font:15px 'Atkinson Hyperlegible',sans-serif}
+#bar button,#bar a{font:inherit;color:#FFF;background:#45494E;border:0;border-radius:8px;min-height:34px;padding:0 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+#bar button,#bar span{white-space:nowrap}
+@media (max-width:720px){#bar{gap:6px;font-size:13px}#bar button{padding:0 8px}#print{display:none!important}}
+#bar button:hover,#bar a:hover{background:#5B6066}
+#viewer{padding:64px 16px 32px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.sheet{position:relative;width:min(100%,1600px);aspect-ratio:1600/1100;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.35);background:#FFF;flex-shrink:0}
+.sheet>.page{position:absolute;top:0;left:0;transform-origin:0 0;page-break-after:auto}
+body.single #viewer{height:100vh;box-sizing:border-box;justify-content:center}
+body.single .sheet{display:none}
+body.single .sheet.on{display:block}
+body.embed{background:transparent}
+body.embed #bar{display:none}
+body.embed #viewer{padding:0;height:100vh;justify-content:center;align-items:center}
+body.embed .sheet{box-shadow:none}
+.nav{position:fixed;top:50%;transform:translateY(-50%);z-index:9;width:44px;height:64px;border:0;border-radius:10px;background:rgba(14,94,90,.85);color:#FFF;font-size:28px;cursor:pointer;display:none}
+.nav:hover{background:#0E5E5A}
+body.single .nav{display:block}
+#prev2{left:8px}#next2{right:8px}
+@media print{
+  #bar,.nav{display:none!important}
+  html,body{background:none}
+  #viewer{padding:0;gap:0;display:block;height:auto}
+  .sheet{display:block!important;width:1600px;height:1100px;aspect-ratio:auto;box-shadow:none;page-break-after:always}
+  .sheet>.page{transform:none!important}
+}
+</style>
+</head><body><div id="bar" role="toolbar" aria-label="Viewer">
+<button type="button" id="prev" aria-label="Previous page">&#8249; Prev</button>
+<span id="count">1 / 1</span>
+<button type="button" id="next" aria-label="Next page">Next &#8250;</button>
+<button type="button" id="mode">One page at a time</button>
+<button type="button" id="print">Print / Save as PDF</button>
+</div>
+<button type="button" class="nav" id="prev2" aria-label="Previous page">&#8249;</button>
+<button type="button" class="nav" id="next2" aria-label="Next page">&#8250;</button>
+<main id="viewer"><section class="sheet" id="p1" aria-label="Page 1"><div class="page cover"><p class="eyebrow">PRODSPRINT 2027 · ROUND 2 · THE EVERYDAY COMPANION · TEAM [TEAM NAME]</p>
+<h1>Saathi — wireframes</h1><p class="lead">A voice-first health companion for city seniors 65+ whose sight, hearing and mobility are fading together. 20 screens across five flows. Flows 1 to 3 are the health MVP; flows 4 and 5 are the roadmap.</p>
+<div class="rules"><h2>Design rules: one flow, built for every impairment</h2><ul><li>Font: Atkinson Hyperlegible, made for low vision; body text 20 px or more</li><li>Speaks and understands the senior&#x27;s own language (Hindi, Tamil, Bengali and other Indian languages), detected from their voice; no English needed</li><li>Every spoken line also appears as large text (hearing loss)</li><li>One action per screen; buttons at least 64 px tall (unsteady hands)</li><li>The errand comes home: delivery, home tests, video consults (mobility)</li><li>Money: the child keeps a prepaid health balance topped up (or sets auto top-up), so the parent never has to ask for money</li><li>Orders follow fixed rules: approved pharmacy, spending limit, a spoken yes</li><li>Family is optional and only hears about silence, never every action</li></ul></div>
+<p class="note">Interactive version: https://claude.ai/artifact/9dTadQyamWMGSGjLmvYka1 · Prices, doctor and pharmacy names are placeholders.</p></div></section><section class="sheet" id="p2" aria-label="Page 2"><div class="page"><h2 class="ft">1 · Set up in one video call</h2><p class="sub">The child sets everything up remotely on one in-app video call; a Saathi helper joins if needed.</p><div class="screens"><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 20px; background: #16181D; color: #FFFFFF; display: flex; flex-direction: column; gap: 14px; font-family: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', system-ui, sans-serif">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <h1 style="margin: 0; font-size: 24px; line-height: 1.2">Setting up with Priya</h1>
+      <p style="margin: 0; font-size: 18px; color: #C9CDD4">Video call · 4 of 6 medicines</p>
+    </div>
+    <div data-picture-slot style="width: 76px; height: 100px; border-radius: 14px; background: #3A3F4A; color: #C9CDD4; font-size: 14px; display: flex; align-items: center; justify-content: center; text-align: center; flex-shrink: 0">Priya</div>
+  </div>
+
+  <div style="position: relative; height: 260px; border-radius: 24px; background: #2A2E36; display: flex; align-items: center; justify-content: center">
+    <div style="width: 260px; height: 150px; border: 4px dashed #8FD3CC; border-radius: 18px; display: flex; align-items: center; justify-content: center; color: #8FD3CC; font-size: 20px; text-align: center; padding: 12px; box-sizing: border-box">Medicine strip in view</div>
+    <p style="position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; text-align: center; font-size: 20px; color: #FFFFFF">Hold the strip inside the box</p>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 12px; background: #E3F1EF; color: #0E3F3C; border-radius: 18px; padding: 14px 16px">
+    <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 22px; font-weight: 700">Amlodipine 5 mg</span>
+      <span style="font-size: 18px">Read by Saathi · sent to Priya to check</span>
+    </div>
+  </div>
+
+  <div style="background: #FFFFFF; color: #16181D; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-size: 16px; font-weight: 700; color: #4A4F59; letter-spacing: 0.04em">PRIYA SAYS (LIVE CAPTION)</span>
+    <span style="font-size: 22px; line-height: 1.4">"अच्छा पापा, अब सफ़ेद वाली पत्ती दिखाइए।"</span>
+    <span style="font-size: 17px; color: #4A4F59">Good, Papa. Now show me the white strip.</span>
+  </div>
+
+  <div style="flex-grow: 1"></div>
+
+  <button type="button" style="min-height: 72px; border: 2px solid #FFFFFF; border-radius: 22px; background: transparent; color: #FFFFFF; font-size: 24px; font-weight: 700; cursor: pointer">End call</button>
+</div>
+</div></div><figcaption><b>1a · Senior: show your medicines</b><span>The parent only points the camera. No typing, no settings.</span></figcaption></figure><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 22px 20px; background: #F4F2EC; color: #16181D; display: flex; flex-direction: column; gap: 12px; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <h1 style="margin: 0; font-size: 22px; line-height: 1.2">Setting up Papa's Saathi</h1>
+      <p style="margin: 0; font-size: 15px; color: #4A4F59">From Pune · on video call</p>
+    </div>
+    <div data-picture-slot style="width: 64px; height: 84px; border-radius: 12px; background: #D9D4C7; color: #4A4F59; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">Papa</div>
+  </div>
+
+  <div style="background: #FFFFFF; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border: 2px solid #0E5E5A">
+    <span style="font-size: 13px; font-weight: 700; color: #0E5E5A; letter-spacing: 0.05em">JUST READ FROM PAPA'S CAMERA</span>
+    <span style="font-size: 20px; font-weight: 700">Amlodipine 5 mg</span>
+    <label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #4A4F59">When
+      <select style="font-family: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #B9B3A5; border-radius: 10px; background: #FFFFFF; color: #16181D"><option>Once a day · after breakfast</option></select>
+    </label>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <button type="button" style="min-height: 44px; border: 1px solid #B9B3A5; border-radius: 12px; background: #FFFFFF; color: #16181D; font-size: 16px; cursor: pointer">Edit</button>
+      <button type="button" style="min-height: 44px; border: 0; border-radius: 12px; background: #0E5E5A; color: #FFFFFF; font-size: 16px; font-weight: 700; cursor: pointer">Confirm</button>
+    </div>
+  </div>
+
+  <div style="background: #FFFFFF; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+    <span style="font-size: 13px; font-weight: 700; color: #4A4F59; letter-spacing: 0.05em">ADDED SO FAR · 3 OF 6</span>
+    <span>✓ Metformin 500 mg · after dinner</span>
+    <span>✓ Telmisartan 40 mg · morning</span>
+    <span>✓ Atorvastatin 10 mg · night</span>
+  </div>
+
+  <div style="background: #FFFFFF; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+    <span style="font-size: 13px; font-weight: 700; color: #4A4F59; letter-spacing: 0.05em">SAFETY SETTINGS</span>
+    <div style="display: flex; justify-content: space-between; gap: 8px"><span>Approved pharmacy</span><span style="font-weight: 700">[Pharmacy near home]</span></div>
+    <div style="display: flex; justify-content: space-between; gap: 8px"><span>Health balance</span><span style="font-weight: 700">₹[3,000], auto top-up</span></div>
+    <div style="display: flex; justify-content: space-between; gap: 8px"><span>Limit per order</span><span style="font-weight: 700">₹[1,500]</span></div>
+    <div style="display: flex; justify-content: space-between; gap: 8px"><span>Health records (ABHA)</span><span style="font-weight: 700; color: #0E5E5A">Linked</span></div>
+    <label style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span>Tell me only if a dose is missed</span><input type="checkbox" checked style="width: 22px; height: 22px; accent-color: #0E5E5A"></label>
+  </div>
+
+  <div style="flex-grow: 1"></div>
+
+  <button type="button" style="min-height: 56px; border: 0; border-radius: 16px; background: #0E5E5A; color: #FFFFFF; font-size: 18px; font-weight: 700; cursor: pointer">Finish: Papa says "What do I take tonight?"</button>
+</div>
+</div></div><figcaption><b>1b · Child: confirm from anywhere</b><span>The child confirms medicines, pharmacy, spend limit and the prepaid balance from another city.</span></figcaption></figure></div></div></section><section class="sheet" id="p3" aria-label="Page 3"><div class="page"><h2 class="ft">2 · Daily medicine routine</h2><p class="sub">Reminders, refills before they run out, and family alerted only on silence.</p><div class="screens"><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 28px 24px; background: #FFFDF8; color: #16181D; display: flex; flex-direction: column; gap: 16px; font-family: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', system-ui, sans-serif">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <p style="margin: 0; font-size: 20px; color: #4A4F59">Tuesday evening</p>
+    <h1 style="margin: 0; font-size: 32px; line-height: 1.15">Namaste, Suresh ji</h1>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 2px solid #D9D4C7; border-radius: 16px; padding: 10px 14px">
+    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"></path></svg>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 20px; font-weight: 700">Saathi speaks हिंदी</span>
+      <span style="font-size: 16px; color: #4A4F59">Picked up from your voice · say "Tamil" to switch</span>
+    </div>
+  </div>
+
+  <a href="Reminder.dc.html" style="display: flex; flex-direction: column; gap: 4px; background: #E3F1EF; border-radius: 20px; padding: 18px 20px; color: #16181D">
+    <span style="font-size: 18px; font-weight: 700; color: #0E5E5A; letter-spacing: 0.04em">NEXT · 8:00 PM</span>
+    <span style="font-size: 26px; font-weight: 700">Metformin 500 mg</span>
+    <span style="font-size: 20px; color: #4A4F59">1 tablet, after dinner</span>
+  </a>
+
+  <a href="Refill.dc.html" style="display: flex; align-items: center; gap: 12px; background: #FFF1DC; color: #7A3E00; border-radius: 16px; padding: 14px 18px; font-size: 21px; font-weight: 700">
+    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7A3E00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="4"></rect><line x1="12" y1="8" x2="12" y2="16"></line></svg>
+    BP tablets: 5 days left
+  </a>
+
+  <div style="flex-grow: 1"></div>
+
+  <button type="button" style="display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 112px; border: 0; border-radius: 28px; background: #0E5E5A; color: #FFFFFF; font-size: 30px; font-weight: 700; cursor: pointer">
+    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><line x1="12" y1="17" x2="12" y2="22"></line></svg>
+    Speak to Saathi
+  </button>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <a href="Reminder.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 120px; border: 2px solid #0E5E5A; border-radius: 24px; background: #FFFFFF; font-size: 22px; font-weight: 700">
+      <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="4"></rect><line x1="12" y1="8" x2="12" y2="16"></line></svg>
+      My medicines
+    </a>
+    <a href="Doctor.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 120px; border: 2px solid #0E5E5A; border-radius: 24px; background: #FFFFFF; font-size: 22px; font-weight: 700">
+      <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a6 6 0 0 0 12 0V3"></path><circle cx="18" cy="16" r="3"></circle><path d="M12 15v1a5 5 0 0 0 5 5"></path></svg>
+      My doctor
+    </a>
+  </div>
+
+  <p style="margin: 0; font-size: 18px; line-height: 1.35; color: #4A4F59; text-align: center">Saathi says every message aloud and shows it here.</p>
+</div>
+</div></div><figcaption><b>2a · Home</b><span>Three big buttons, same place every time. Language detected from the voice.</span></figcaption></figure><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px; background: #FFFDF8; color: #16181D; display: flex; flex-direction: column; gap: 16px; font-family: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', system-ui, sans-serif">
+  <a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 20px; font-weight: 700">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    Home
+  </a>
+
+  <p style="margin: 0; font-size: 22px; font-weight: 700; color: #0E5E5A; letter-spacing: 0.04em">IT'S 8:00 PM</p>
+  <h1 style="margin: 0; font-size: 34px; line-height: 1.15">Time for your sugar tablet</h1>
+
+  <div data-picture-slot style="height: 170px; border-radius: 22px; background: #EEE9DD; color: #4A4F59; font-size: 18px; display: flex; align-items: center; justify-content: center">Photo of the strip, taken at setup</div>
+
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <span style="font-size: 26px; font-weight: 700">Metformin 500 mg</span>
+    <span style="font-size: 22px; color: #4A4F59">1 white tablet, after dinner</span>
+  </div>
+
+  <button type="button" style="display: flex; align-items: center; gap: 10px; align-self: flex-start; min-height: 48px; padding: 0 16px; border: 2px solid #0E5E5A; border-radius: 999px; background: #E3F1EF; color: #0E5E5A; font-size: 19px; font-weight: 700; cursor: pointer">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 9 8 9 13 5 13 19 8 15 4 15"></polygon><path d="M17 9a4 4 0 0 1 0 6"></path></svg>
+    Say it again in हिंदी
+  </button>
+
+  <div style="flex-grow: 1"></div>
+
+  <a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 88px; border-radius: 26px; background: #0E5E5A; color: #FFFFFF; font-size: 28px; font-weight: 700">Done, I took it</a>
+  <button type="button" style="min-height: 64px; border: 2px solid #0E5E5A; border-radius: 22px; background: #FFFFFF; color: #0E5E5A; font-size: 22px; font-weight: 700; cursor: pointer">Remind me in 15 minutes</button>
+  <p style="margin: 0; font-size: 17px; line-height: 1.35; color: #4A4F59; text-align: center">Or just say "done". If there's no answer, Saathi asks again.</p>
+</div>
+</div></div><figcaption><b>2b · Dose reminder</b><span>Spoken and large-text reminder with a photo of the pill. One big &quot;Taken&quot; button.</span></figcaption></figure><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px; background: #FFFDF8; color: #16181D; display: flex; flex-direction: column; gap: 14px; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif">
+  <a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 20px; font-weight: 700">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    Home
+  </a>
+
+  <h1 style="margin: 0; font-size: 32px; line-height: 1.15">Your BP tablets finish on Friday</h1>
+  <p style="margin: 0; font-size: 22px; color: #4A4F59">Shall I order the same ones again?</p>
+
+  <div style="background: #FFFFFF; border: 2px solid #D9D4C7; border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 24px; font-weight: 700">Telmisartan 40 mg</span>
+    <span style="font-size: 20px; color: #4A4F59">30 tablets · arrives tomorrow</span>
+    <span style="font-size: 20px; color: #4A4F59">From [Pharmacy near home]</span>
+    <span style="font-size: 30px; font-weight: 700">₹[PRICE]</span>
+  </div>
+
+  <div style="background: #E3F1EF; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; color: #0E3F3C; font-size: 18px">
+    <span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>Same as your prescription</span>
+    <span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>Paid from your Saathi balance</span>
+  </div>
+
+  <div style="flex-grow: 1"></div>
+
+  <a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 84px; border-radius: 26px; background: #0E5E5A; color: #FFFFFF; font-size: 28px; font-weight: 700">Yes, order it</a>
+  <button type="button" style="min-height: 64px; border: 2px solid #0E5E5A; border-radius: 22px; background: #FFFFFF; color: #0E5E5A; font-size: 22px; font-weight: 700; cursor: pointer">Not now</button>
+  <p style="margin: 0; font-size: 17px; line-height: 1.35; color: #4A4F59; text-align: center">Just say "yes". Priya keeps your balance topped up, so you never have to ask. Saathi never asks for an OTP.</p>
+</div>
+</div></div><figcaption><b>2c · Refill before it runs out</b><span>Warns 5 days early. Approved pharmacy, spend limit, spoken yes. Paid from the balance.</span></figcaption></figure><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 22px 20px; background: #F4F2EC; color: #16181D; display: flex; flex-direction: column; gap: 14px; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif">
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <p style="margin: 0; font-size: 15px; color: #4A4F59">Priya's phone · 9:30 PM</p>
+    <h1 style="margin: 0; font-size: 22px; line-height: 1.2">Message from Saathi</h1>
+  </div>
+
+  <div style="background: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.08)">
+    <span style="font-size: 13px; font-weight: 700; color: #7A3E00; letter-spacing: 0.05em">ONE DOSE NOT CONFIRMED</span>
+    <span style="font-size: 18px; line-height: 1.4">Papa hasn't confirmed his <b>8:00 PM sugar tablet</b> (Metformin). Saathi reminded him 3 times; the last was at 9:00 PM.</span>
+    <span style="font-size: 16px; color: #4A4F59; line-height: 1.4">Everything else today is done. You get a message only when something is missed.</span>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <button type="button" style="min-height: 48px; border: 0; border-radius: 12px; background: #0E5E5A; color: #FFFFFF; font-size: 16px; font-weight: 700; cursor: pointer">Call Papa</button>
+      <button type="button" style="min-height: 48px; border: 1px solid #B9B3A5; border-radius: 12px; background: #FFFFFF; color: #16181D; font-size: 16px; cursor: pointer">He's fine</button>
+    </div>
+  </div>
+
+  <div style="background: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 700; color: #7A3E00; letter-spacing: 0.05em">PAPA'S SAATHI BALANCE IS LOW</span>
+    <span style="font-size: 17px; line-height: 1.4"><b>₹[350] left</b>, about [10] days of medicines. Papa never has to ask you.</span>
+    <button type="button" style="min-height: 48px; border: 0; border-radius: 12px; background: #0E5E5A; color: #FFFFFF; font-size: 16px; font-weight: 700; cursor: pointer">Top up ₹[2,000]</button>
+    <label style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 15px"><span>Top up automatically below ₹[500]</span><input type="checkbox" checked style="width: 22px; height: 22px; accent-color: #0E5E5A"></label>
+  </div>
+
+  <div style="flex-grow: 1"></div>
+
+  <div style="border: 2px dashed #B9B3A5; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 15px; font-weight: 700">What Priya never sees</span>
+    <span style="font-size: 15px; line-height: 1.45; color: #4A4F59">Doses Papa takes on time, what he asks Saathi, or his reports, unless he chooses to share them.</span>
+  </div>
+</div>
+</div></div><figcaption><b>2d · Family alerted only on silence</b><span>The child hears only when a dose goes unmarked, never every action.</span></figcaption></figure></div></div></section><section class="sheet" id="p4" aria-label="Page 4"><div class="page"><h2 class="ft">3 · Doctor visit helper</h2><p class="sub">Book at home first, follow the consultation with captions, understand the report.</p><div class="screens"><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px; background: #FFFDF8; color: #16181D; display: flex; flex-direction: column; gap: 14px; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif">
+  <a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 20px; font-weight: 700">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    Home
+  </a>
+
+  <h1 style="margin: 0; font-size: 32px; line-height: 1.15">Your sugar test is due</h1>
+  <p style="margin: 0; font-size: 21px; color: #4A4F59">Every 3 months, as Dr. [Name] asked. How would you like it?</p>
+
+  <a href="Report.dc.html" style="display: flex; flex-direction: column; gap: 4px; background: #0E5E5A; color: #FFFFFF; border-radius: 22px; padding: 16px 18px">
+    <span style="font-size: 15px; font-weight: 700; letter-spacing: 0.05em; color: #BFE6E1">BEST FOR YOU · NO TRAVEL</span>
+    <span style="font-size: 24px; font-weight: 700">Test at home</span>
+    <span style="font-size: 19px">Sample taken tomorrow, 7 to 9 AM</span>
+  </a>
+
+  <button type="button" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; border: 2px solid #0E5E5A; border-radius: 22px; background: #FFFFFF; color: #16181D; padding: 14px 18px; text-align: left; cursor: pointer">
+    <span style="font-size: 22px; font-weight: 700">Video call with doctor</span>
+    <span style="font-size: 18px; color: #4A4F59">Captions on, from home</span>
+  </button>
+
+  <button type="button" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; border: 2px solid #D9D4C7; border-radius: 22px; background: #FFFFFF; color: #16181D; padding: 14px 18px; text-align: left; cursor: pointer">
+    <span style="font-size: 22px; font-weight: 700">Visit the clinic</span>
+    <span style="font-size: 18px; color: #4A4F59">Saathi can book a cab</span>
+  </button>
+
+  <div style="flex-grow: 1"></div>
+
+  <a href="Captions.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 76px; border-radius: 24px; background: #E3F1EF; color: #0E5E5A; font-size: 22px; font-weight: 700; border: 2px solid #0E5E5A">
+    <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><line x1="7" y1="10" x2="13" y2="10"></line><line x1="7" y1="14" x2="17" y2="14"></line></svg>
+    At the doctor? Turn on captions
+  </a>
+</div>
+</div></div><figcaption><b>3a · Book: home first</b><span>Home tests and video visits offered first, so the errand comes home.</span></figcaption></figure><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px; background: #FFFDF8; color: #16181D; display: flex; flex-direction: column; gap: 14px; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; background: #C2410C; flex-shrink: 0"></span>
+    <h1 style="margin: 0; font-size: 26px; line-height: 1.2">Listening to Dr. [Name]</h1>
+  </div>
+  <p style="margin: 0; font-size: 17px; color: #4A4F59">The doctor agreed. Nothing is kept unless you save it.</p>
+
+  <div style="background: #16181D; color: #FFFFFF; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+    <span style="font-size: 15px; font-weight: 700; letter-spacing: 0.05em; color: #C9CDD4">DOCTOR IS SAYING</span>
+    <span style="font-size: 22px; line-height: 1.35; color: #C9CDD4">Your sugar is a little high this time.</span>
+    <span style="font-size: 26px; line-height: 1.3; font-weight: 700">Start one more tablet, Glimepiride 1 mg, before breakfast…</span>
+  </div>
+
+  <div style="background: #E3F1EF; border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; color: #0E3F3C">
+    <span style="font-size: 15px; font-weight: 700; letter-spacing: 0.05em; color: #0E5E5A">WHAT TO REMEMBER</span>
+    <span style="font-size: 20px; line-height: 1.35"><b>New:</b> Glimepiride 1 mg, before breakfast, 30 days</span>
+    <span style="font-size: 20px; line-height: 1.35"><b>Keep:</b> your other 6 medicines the same</span>
+    <span style="font-size: 20px; line-height: 1.35"><b>Next test:</b> in 3 months</span>
+  </div>
+
+  <div style="flex-grow: 1"></div>
+
+  <a href="Report.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 76px; border-radius: 24px; background: #0E5E5A; color: #FFFFFF; font-size: 24px; font-weight: 700">Add to my medicines</a>
+  <button type="button" style="min-height: 60px; border: 2px solid #0E5E5A; border-radius: 22px; background: #FFFFFF; color: #0E5E5A; font-size: 21px; font-weight: 700; cursor: pointer">Stop listening</button>
+</div>
+</div></div><figcaption><b>3b · Live captions at the doctor</b><span>Large live captions, then a spoken &quot;What to remember&quot; summary.</span></figcaption></figure><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px; background: #FFFDF8; color: #16181D; display: flex; flex-direction: column; gap: 14px; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif">
+  <a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 20px; font-weight: 700">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    Home
+  </a>
+
+  <p style="margin: 0; font-size: 17px; color: #4A4F59">Arrived in your health records (ABHA)</p>
+  <h1 style="margin: 0; font-size: 30px; line-height: 1.15">Your sugar test, in plain words</h1>
+
+  <div style="background: #FFF1DC; border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; color: #5A2E00">
+    <span style="font-size: 22px; font-weight: 700">Sugar: a little high</span>
+    <span style="font-size: 19px; line-height: 1.4">HbA1c is [7.8%]. Your doctor's target is [7%].</span>
+  </div>
+
+  <div style="background: #E3F1EF; border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; color: #0E3F3C">
+    <span style="font-size: 22px; font-weight: 700">Kidneys: normal</span>
+    <span style="font-size: 19px; line-height: 1.4">No change from last time.</span>
+  </div>
+
+  <p style="margin: 0; font-size: 19px; line-height: 1.4">Show this to Dr. [Name]. Saathi explains reports but does not diagnose.</p>
+
+  <div style="flex-grow: 1"></div>
+
+  <button type="button" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; border: 2px solid #0E5E5A; border-radius: 22px; background: #E3F1EF; color: #0E5E5A; font-size: 22px; font-weight: 700; cursor: pointer">
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 9 8 9 13 5 13 19 8 15 4 15"></polygon><path d="M17 9a4 4 0 0 1 0 6"></path></svg>
+    Read it to me
+  </button>
+  <button type="button" style="min-height: 64px; border: 0; border-radius: 22px; background: #0E5E5A; color: #FFFFFF; font-size: 22px; font-weight: 700; cursor: pointer">Not sure? Talk to a pharmacist</button>
+</div>
+</div></div><figcaption><b>3c · Report in plain words</b><span>Report read aloud in plain words, with &quot;Talk to a pharmacist&quot; when unsure.</span></figcaption></figure></div></div></section><section class="sheet" id="p5" aria-label="Page 5"><div class="page"><h2 class="ft">4 · My home: daily life through partners (roadmap)</h2><p class="sub">Built on the MVP: same voice, same balance, approved partners only. Partners such as Blinkit, Urban Company and BBPS billers do the work.</p><div class="screens"><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px; background: #FFFDF8; color: #16181D; display: flex; flex-direction: column; gap: 14px; font-family: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', system-ui, sans-serif">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <p style="margin: 0; font-size: 20px; color: #4A4F59">Wednesday morning</p>
+    <h1 style="margin: 0; font-size: 32px; line-height: 1.15">Namaste, Suresh ji</h1>
+  </div>
+
+  <a href="Reminder.dc.html" style="display: flex; flex-direction: column; gap: 4px; background: #E3F1EF; border-radius: 20px; padding: 16px 20px; color: #16181D">
+    <span style="font-size: 18px; font-weight: 700; color: #0E5E5A; letter-spacing: 0.04em">NEXT · 9:00 AM</span>
+    <span style="font-size: 26px; font-weight: 700">Telmisartan 40 mg</span>
+    <span style="font-size: 20px; color: #4A4F59">1 tablet, after breakfast</span>
+  </a>
+
+  <a href="HouseHelp.dc.html" style="display: flex; align-items: center; gap: 12px; background: #F4F2EC; border-radius: 16px; padding: 14px 18px; color: #16181D; font-size: 20px; font-weight: 700">
+    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+    Sunita comes at 10 AM to clean
+  </a>
+
+  <div style="flex-grow: 1"></div>
+
+  <button type="button" style="display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 112px; border: 0; border-radius: 28px; background: #0E5E5A; color: #FFFFFF; font-size: 30px; font-weight: 700; cursor: pointer">
+    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><line x1="12" y1="17" x2="12" y2="22"></line></svg>
+    Speak to Saathi
+  </button>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+    <a href="Reminder.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 116px; padding: 8px 4px; border: 2px solid #0E5E5A; border-radius: 22px; background: #FFFFFF; font-size: 20px; line-height: 1.15; font-weight: 700; text-align: center">
+      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="4"></rect><line x1="12" y1="8" x2="12" y2="16"></line></svg>
+      My medicines
+    </a>
+    <a href="Doctor.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 116px; padding: 8px 4px; border: 2px solid #0E5E5A; border-radius: 22px; background: #FFFFFF; font-size: 20px; line-height: 1.15; font-weight: 700; text-align: center">
+      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a6 6 0 0 0 12 0V3"></path><circle cx="18" cy="16" r="3"></circle><path d="M12 15v1a5 5 0 0 0 5 5"></path></svg>
+      My doctor
+    </a>
+    <a href="MyHome.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 116px; padding: 8px 4px; border: 2px solid #0E5E5A; border-radius: 22px; background: #FFFFFF; font-size: 20px; line-height: 1.15; font-weight: 700; text-align: center">
+      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>
+      My home
+    </a>
+  </div>
+
+  <p style="margin: 0; font-size: 18px; line-height: 1.35; color: #4A4F59; text-align: center">My home appears only after Priya adds a store or a helper.</p>
+</div>
+</div></div><figcaption><b>4a · Home with My home switched on</b><span>A fourth button, My home, appears only once the child adds a store or a helper.</span></figcaption></figure><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px; background: #FFFDF8; color: #16181D; display: flex; flex-direction: column; gap: 14px; font-family: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', system-ui, sans-serif">
+  <a href="HomePlus.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 20px; font-weight: 700">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    Home
+  </a>
+  <h1 style="margin: 0; font-size: 32px; line-height: 1.15">My home</h1>
+  <p style="margin: 0; font-size: 22px; line-height: 1.3; color: #4A4F59">Just say what you need, or tap.</p>
+  <a href="Grocery.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 8px 16px; border: 2px solid #D9D4C7; border-radius: 22px; background: #FFFFFF; color: #16181D">
+    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg>
+    <span style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 24px; font-weight: 700">Groceries</span>
+      <span style="font-size: 18px; color: #4A4F59">Your usual list from [Store]</span>
+    </span>
+  </a>
+  <a href="HouseHelp.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 8px 16px; border: 2px solid #D9D4C7; border-radius: 22px; background: #FFFFFF; color: #16181D">
+    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+    <span style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 24px; font-weight: 700">House help</span>
+      <span style="font-size: 18px; color: #4A4F59">Sunita, your usual helper</span>
+    </span>
+  </a>
+  <a href="Bills.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 8px 16px; border: 2px solid #D9D4C7; border-radius: 22px; background: #FFFFFF; color: #16181D">
+    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg>
+    <span style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 24px; font-weight: 700">Bills</span>
+      <span style="font-size: 18px; color: #4A4F59">Electricity due Friday</span>
+    </span>
+  </a>
+  <a href="Ride.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 8px 16px; border: 2px solid #D9D4C7; border-radius: 22px; background: #FFFFFF; color: #16181D">
+    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5z"></path><circle cx="8" cy="17" r="2"></circle><circle cx="16" cy="17" r="2"></circle></svg>
+    <span style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 24px; font-weight: 700">Cab</span>
+      <span style="font-size: 18px; color: #4A4F59">To the clinic, temple or market</span>
+    </span>
+  </a>
+  <div style="flex-grow: 1"></div>
+  <div style="background: #E3F1EF; border-radius: 18px; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-size: 18px; font-weight: 700; color: #0E5E5A">HOUSEHOLD BALANCE</span>
+    <span style="font-size: 28px; font-weight: 700">₹[3,200]</span>
+    <span style="font-size: 18px; color: #0E3F3C">Priya keeps it topped up</span>
+  </div>
+  <p style="margin: 0; font-size: 17px; line-height: 1.35; color: #4A4F59; text-align: center">Only stores and helpers Priya approved appear here.</p>
+</div>
+</div></div><figcaption><b>4b · My home: one place, by voice</b><span>Groceries, house help, bills and cabs in one place; the household balance on view.</span></figcaption></figure><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px; background: #FFFDF8; color: #16181D; display: flex; flex-direction: column; gap: 14px; font-family: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', system-ui, sans-serif">
+  <a href="MyHome.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 20px; font-weight: 700">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    My home
+  </a>
+  <div style="background: #F4F2EC; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-size: 16px; font-weight: 700; color: #4A4F59; letter-spacing: 0.04em">YOU SAID</span>
+    <span style="font-size: 21px">“दूध और ब्रेड भेज दो, जो हमेशा मंगाते हैं”</span>
+    <span style="font-size: 17px; color: #4A4F59">Send the usual milk and bread</span>
+  </div>
+  <h1 style="margin: 0; font-size: 30px; line-height: 1.15">Your usual order</h1>
+  <div style="background: #FFFFFF; border: 2px solid #D9D4C7; border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+    <span style="display: flex; justify-content: space-between; font-size: 21px"><span>Milk, 1 litre × 2</span><b>₹[PRICE]</b></span>
+    <span style="display: flex; justify-content: space-between; font-size: 21px"><span>Brown bread × 1</span><b>₹[PRICE]</b></span>
+    <span style="font-size: 18px; color: #4A4F59">From [Local kirana] · in about 20 minutes</span>
+    <span style="font-size: 28px; font-weight: 700">Total ₹[PRICE]</span>
+  </div>
+  <div style="background: #E3F1EF; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; color: #0E3F3C; font-size: 18px">
+    <span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>Within your grocery limit</span>
+    <span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>Paid from household balance</span>
+  </div>
+  <div style="flex-grow: 1"></div>
+  <a href="HomePlus.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 84px; border-radius: 26px; background: #0E5E5A; color: #FFFFFF; font-size: 28px; font-weight: 700">Yes, send it</a>
+  <button type="button" style="min-height: 64px; border: 2px solid #0E5E5A; border-radius: 22px; background: #FFFFFF; color: #0E5E5A; font-size: 22px; font-weight: 700; cursor: pointer">Change something</button>
+  <p style="margin: 0; font-size: 17px; line-height: 1.35; color: #4A4F59; text-align: center">Say “add atta” to add anything. Orders go to the kirana by WhatsApp or call, or to [Blinkit].</p>
+</div>
+</div></div><figcaption><b>4c · Groceries by voice</b><span>Say it in Hindi; Saathi repeats the usual order. Kirana via WhatsApp or call, or Blinkit.</span></figcaption></figure></div></div></section><section class="sheet" id="p6" aria-label="Page 6"><div class="page"><h2 class="ft">4 · My home: daily life through partners (roadmap) (cont.)</h2><p class="sub">Built on the MVP: same voice, same balance, approved partners only. Partners such as Blinkit, Urban Company and BBPS billers do the work.</p><div class="screens"><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px; background: #FFFDF8; color: #16181D; display: flex; flex-direction: column; gap: 14px; font-family: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', system-ui, sans-serif">
+  <a href="MyHome.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 20px; font-weight: 700">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    My home
+  </a>
+  <h1 style="margin: 0; font-size: 30px; line-height: 1.15">Sunita is coming at 10 AM</h1>
+  <div style="background: #FFFFFF; border: 2px solid #D9D4C7; border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; flex-direction: row; align-items: center; gap: 14px">
+    <div data-picture-slot style="width: 96px; height: 96px; flex-shrink: 0; border-radius: 18px; background: #ECE7DA; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #4A4F59">Photo</div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 24px; font-weight: 700">Sunita K.</span>
+      <span style="font-size: 18px; color: #4A4F59">Cleaning · 1 hour</span>
+      <span style="font-size: 18px; color: #4A4F59">via [Urban Company]</span>
+    </div>
+  </div>
+  <div style="background: #E3F1EF; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; color: #0E3F3C; font-size: 18px">
+    <span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>Police verified</span>
+    <span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>Your usual helper, 12 visits</span>
+    <span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>Priya is told when she arrives and leaves</span>
+  </div>
+  <div style="background: #FFF1DC; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; color: #5A2E00">
+    <span style="font-size: 17px; font-weight: 700; color: #7A3E00; letter-spacing: 0.04em">BEFORE YOU OPEN THE DOOR</span>
+    <span style="font-size: 20px">She will say the code <b>4 2 7 1</b>.</span>
+  </div>
+  <div style="flex-grow: 1"></div>
+  <a href="HomePlus.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 84px; border-radius: 26px; background: #0E5E5A; color: #FFFFFF; font-size: 28px; font-weight: 700">Call Sunita</a>
+  <button type="button" style="min-height: 64px; border: 2px solid #0E5E5A; border-radius: 22px; background: #FFFFFF; color: #0E5E5A; font-size: 22px; font-weight: 700; cursor: pointer">Cancel this visit</button>
+  <p style="margin: 0; font-size: 17px; line-height: 1.35; color: #4A4F59; text-align: center">Her number stays hidden; Saathi connects the call. ₹[PRICE] an hour, paid from your balance.</p>
+</div>
+</div></div><figcaption><b>4d · Trusted house help</b><span>Verified, the same helper each time, a door code, and a hidden number.</span></figcaption></figure><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px; background: #FFFDF8; color: #16181D; display: flex; flex-direction: column; gap: 14px; font-family: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', system-ui, sans-serif">
+  <a href="MyHome.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 20px; font-weight: 700">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    My home
+  </a>
+  <h1 style="margin: 0; font-size: 30px; line-height: 1.15">Your electricity bill is due Friday</h1>
+  <div style="background: #FFFFFF; border: 2px solid #D9D4C7; border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 20px; color: #4A4F59">[Electricity board] · account ending 4417</span>
+    <span style="font-size: 36px; font-weight: 700">₹[1,240]</span>
+    <span style="font-size: 18px; color: #4A4F59">Usually ₹[1,100] to ₹[1,300]</span>
+  </div>
+  <div style="background: #E3F1EF; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; color: #0E3F3C; font-size: 18px">
+    <span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>Amount is normal for you</span>
+    <span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>Paid from household balance</span>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px; font-size: 18px; color: #4A4F59">
+    <span><b style="color: #16181D">Coming up:</b> phone recharge on the 15th (automatic)</span>
+    <span>Gas cylinder: say “book gas” when it runs low</span>
+  </div>
+  <div style="flex-grow: 1"></div>
+  <a href="HomePlus.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 84px; border-radius: 26px; background: #0E5E5A; color: #FFFFFF; font-size: 28px; font-weight: 700">Yes, pay it</a>
+  <button type="button" style="min-height: 64px; border: 2px solid #0E5E5A; border-radius: 22px; background: #FFFFFF; color: #0E5E5A; font-size: 22px; font-weight: 700; cursor: pointer">Read it again</button>
+  <p style="margin: 0; font-size: 17px; line-height: 1.35; color: #4A4F59; text-align: center">A bill much higher than usual waits for Priya to check.</p>
+</div>
+</div></div><figcaption><b>4e · Bills paid on time</b><span>Read aloud and paid on a spoken yes; unusual amounts wait for the child.</span></figcaption></figure><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 22px 20px; background: #F4F2EC; color: #16181D; display: flex; flex-direction: column; gap: 12px; font-family: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', system-ui, sans-serif">
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <p style="margin: 0; font-size: 15px; color: #4A4F59">Priya's phone</p>
+    <h1 style="margin: 0; font-size: 22px; line-height: 1.2">Papa's household balance</h1>
+  </div>
+  <div style="background: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 30px; font-weight: 700">₹[3,200]</span>
+    <span style="font-size: 15px; color: #4A4F59">Auto top-up below ₹[500] from your UPI</span>
+  </div>
+  <div style="background: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+    <span style="font-size: 13px; font-weight: 700; color: #0E5E5A; letter-spacing: 0.05em">MONTHLY LIMITS</span>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="display: flex; justify-content: space-between; font-size: 15px"><span>Medicines</span><span style="color: #4A4F59">₹[900] of ₹[1,500]</span></span>
+      <div style="height: 8px; border-radius: 4px; background: #ECE7DA"><div style="width: 60%; height: 8px; border-radius: 4px; background: #0E5E5A"></div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="display: flex; justify-content: space-between; font-size: 15px"><span>Groceries</span><span style="color: #4A4F59">₹[1,200] of ₹[3,000]</span></span>
+      <div style="height: 8px; border-radius: 4px; background: #ECE7DA"><div style="width: 40%; height: 8px; border-radius: 4px; background: #0E5E5A"></div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="display: flex; justify-content: space-between; font-size: 15px"><span>House help</span><span style="color: #4A4F59">₹[1,000] of ₹[2,000]</span></span>
+      <div style="height: 8px; border-radius: 4px; background: #ECE7DA"><div style="width: 50%; height: 8px; border-radius: 4px; background: #0E5E5A"></div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="display: flex; justify-content: space-between; font-size: 15px"><span>Bills</span><span style="color: #4A4F59">₹[300] of ₹[2,500]</span></span>
+      <div style="height: 8px; border-radius: 4px; background: #ECE7DA"><div style="width: 12%; height: 8px; border-radius: 4px; background: #0E5E5A"></div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="display: flex; justify-content: space-between; font-size: 15px"><span>Cabs</span><span style="color: #4A4F59">₹[0] of ₹[800]</span></span>
+      <div style="height: 8px; border-radius: 4px; background: #ECE7DA"><div style="width: 0%; height: 8px; border-radius: 4px; background: #0E5E5A"></div></div>
+    </div>
+  </div>
+  <div style="background: #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+    <span style="font-size: 13px; font-weight: 700; color: #0E5E5A; letter-spacing: 0.05em">APPROVED FOR PAPA</span>
+    <span>[Pharmacy near home] · [Local kirana] · [Blinkit]</span>
+    <span>Sunita via [Urban Company] · [Electricity board]</span>
+    <button type="button" style="align-self: flex-start; min-height: 44px; margin-top: 4px; padding: 0 14px; border: 1px solid #B9B3A5; border-radius: 12px; background: #FFFFFF; font-size: 15px; cursor: pointer">Add a store or helper</button>
+  </div>
+  <div style="flex-grow: 1"></div>
+  <div style="border: 2px dashed #B9B3A5; border-radius: 18px; padding: 14px 16px; font-size: 15px; line-height: 1.45; color: #4A4F59">Papa never sees a payment screen. He says “yes”; Saathi pays within these limits.</div>
+</div>
+</div></div><figcaption><b>4f · Child: household balance and limits</b><span>The child sets one balance with monthly limits per category and approves partners.</span></figcaption></figure></div></div></section><section class="sheet" id="p7" aria-label="Page 7"><div class="page"><h2 class="ft">5 · Getting around, safety and paperwork (roadmap)</h2><p class="sub">Rides, a daily check-in, an emergency button, a scam shield and pension paperwork.</p><div class="screens"><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px; background: #FFFDF8; color: #16181D; display: flex; flex-direction: column; gap: 14px; font-family: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', system-ui, sans-serif">
+  <a href="MyHome.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 20px; font-weight: 700">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    My home
+  </a>
+  <h1 style="margin: 0; font-size: 30px; line-height: 1.15">Cab to Dr. [Name]’s clinic</h1>
+  <div style="background: #FFFFFF; border: 2px solid #D9D4C7; border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 20px; color: #4A4F59">From home to [Clinic name]</span>
+    <span style="font-size: 26px; font-weight: 700">Tomorrow, 10:15 AM</span>
+    <span style="font-size: 18px; color: #4A4F59">For your 11:00 visit · about ₹[PRICE]</span>
+    <span style="font-size: 18px; color: #4A4F59">Driver's name and car number 10 minutes before</span>
+  </div>
+  <div style="background: #E3F1EF; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; color: #0E3F3C; font-size: 18px">
+    <span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>Priya is told when you reach and when you’re home</span>
+    <span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>Paid from household balance</span>
+  </div>
+  <p style="margin: 0; font-size: 20px; line-height: 1.35">Coming back? Just say <b>“I’m done”</b> when the visit ends.</p>
+  <div style="flex-grow: 1"></div>
+  <a href="HomePlus.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 84px; border-radius: 26px; background: #0E5E5A; color: #FFFFFF; font-size: 28px; font-weight: 700">Yes, book it</a>
+  <button type="button" style="min-height: 64px; border: 2px solid #0E5E5A; border-radius: 22px; background: #FFFFFF; color: #0E5E5A; font-size: 22px; font-weight: 700; cursor: pointer">Change the time</button>
+  <p style="margin: 0; font-size: 17px; line-height: 1.35; color: #4A4F59; text-align: center">Booked through [Uber / Ola]. You never handle the app.</p>
+</div>
+</div></div><figcaption><b>5a · Cab to the doctor</b><span>Cab booked for the visit; the child is told on arrival and return.</span></figcaption></figure><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px; background: #0B3B38; color: #FFFDF8; display: flex; flex-direction: column; gap: 14px; font-family: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', system-ui, sans-serif">
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 28px">
+    <div style="width: 96px; height: 96px; border-radius: 48px; background: #0E5E5A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5l-3 2a11 11 0 0 0 5 5l2-3l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></div>
+    <span style="font-size: 20px; color: #BFE6E1">Saathi is calling</span>
+    <span style="font-size: 18px; color: #BFE6E1">10:00 AM</span>
+  </div>
+  <div style="background: #FFFDF8; color: #16181D; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 16px; font-weight: 700; color: #0E5E5A; letter-spacing: 0.04em">SAATHI SAYS</span>
+    <span style="font-size: 24px; line-height: 1.3">“Good morning, Suresh ji. Did you take your BP tablet after breakfast?”</span>
+  </div>
+  <div style="flex-grow: 1"></div>
+  <button type="button" style="min-height: 84px; border: 0; border-radius: 26px; background: #FFFDF8; color: #0B3B38; font-size: 28px; font-weight: 700; cursor: pointer">Yes, I took it</button>
+  <button type="button" style="min-height: 64px; border: 2px solid #FFFDF8; border-radius: 22px; background: transparent; color: #FFFDF8; font-size: 22px; font-weight: 700; cursor: pointer">Remind me in 10 minutes</button>
+  <p style="margin: 0; font-size: 17px; line-height: 1.35; color: #BFE6E1; text-align: center">Saathi calls only when the morning dose isn't marked. No answer: it tries again in 15 minutes, then tells Priya.</p>
+</div>
+</div></div><figcaption><b>5b · Daily check-in call</b><span>A call only when the morning dose is not marked; then the child is told.</span></figcaption></figure><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px; background: #FFF7F5; color: #16181D; display: flex; flex-direction: column; gap: 14px; font-family: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', system-ui, sans-serif">
+  <span style="font-size: 18px; font-weight: 700; color: #9B1C1C; letter-spacing: 0.04em">EMERGENCY · STARTED 2 MIN AGO</span>
+  <h1 style="margin: 0; font-size: 34px; line-height: 1.15">Help is on the way</h1>
+  <div style="background: #FFFFFF; border: 2px solid #E8C9C9; border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; gap: 10px; align-items: flex-start">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>
+      <span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 20px">Ambulance called</b><span style="font-size: 17px; color: #4A4F59">[Partner] · arriving in about [10] minutes</span></span>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: flex-start">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>
+      <span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 20px">Priya and Mr. [Neighbour] called</b><span style="font-size: 17px; color: #4A4F59">Mr. [Neighbour] is coming over</span></span>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: flex-start">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>
+      <span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 20px">Shared with the ambulance</b><span style="font-size: 17px; color: #4A4F59">Your address, 4 medicines, diabetes and BP</span></span>
+    </div>
+  </div>
+  <p style="margin: 0; font-size: 19px; line-height: 1.35">Stay where you are. Keep the door unlocked if you can.</p>
+  <div style="flex-grow: 1"></div>
+  <button type="button" style="min-height: 84px; border: 0; border-radius: 26px; background: #9B1C1C; color: #FFFFFF; font-size: 26px; font-weight: 700; cursor: pointer">Stop, I’m OK (hold 3 seconds)</button>
+  <p style="margin: 0; font-size: 17px; line-height: 1.35; color: #4A4F59; text-align: center">Started by holding Speak for 3 seconds or saying “help”. No ambulance partner nearby? Saathi calls 112.</p>
+</div>
+</div></div><figcaption><b>5c · Emergency button</b><span>Hold Speak or say help: ambulance, child and neighbour, with medical details shared.</span></figcaption></figure></div></div></section><section class="sheet" id="p8" aria-label="Page 8"><div class="page"><h2 class="ft">5 · Getting around, safety and paperwork (roadmap) (cont.)</h2><p class="sub">Rides, a daily check-in, an emergency button, a scam shield and pension paperwork.</p><div class="screens"><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px; background: #FFFDF8; color: #16181D; display: flex; flex-direction: column; gap: 14px; font-family: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', system-ui, sans-serif">
+  <div style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#9B1C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6z"></path></svg><span style="font-size: 18px; font-weight: 700; color: #9B1C1C; letter-spacing: 0.04em">SAATHI WARNING</span></div>
+  <h1 style="margin: 0; font-size: 34px; line-height: 1.15">Don’t share this OTP</h1>
+  <div style="background: #FFFFFF; border: 2px solid #D9D4C7; border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 20px; line-height: 1.4">You got an OTP while on a call with an <b>unknown number</b> (+91 98XXX XX213).</span>
+    <span style="font-size: 18px; line-height: 1.4; color: #4A4F59">The caller says they are a delivery agent. No delivery needs your OTP.</span>
+  </div>
+  <div style="background: #FFF1DC; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; color: #5A2E00">
+    <span style="font-size: 16px; font-weight: 700; color: #7A3E00; letter-spacing: 0.04em">BLOCKED TODAY</span>
+    <span style="font-size: 19px; line-height: 1.35">A payment request for ₹[9,999] from an unknown UPI ID. Priya has been told.</span>
+  </div>
+  <div style="flex-grow: 1"></div>
+  <button type="button" style="min-height: 84px; border: 0; border-radius: 26px; background: #9B1C1C; color: #FFFFFF; font-size: 28px; font-weight: 700; cursor: pointer">End the call</button>
+  <button type="button" style="min-height: 64px; border: 2px solid #0E5E5A; border-radius: 22px; background: #FFFFFF; color: #0E5E5A; font-size: 22px; font-weight: 700; cursor: pointer">Call Priya</button>
+  <p style="margin: 0; font-size: 17px; line-height: 1.35; color: #4A4F59; text-align: center">Saathi never asks for an OTP, a PIN or bank details. Anyone who does is not Saathi.</p>
+</div>
+</div></div><figcaption><b>5d · Scam shield</b><span>Warns when an OTP arrives during a call with an unknown number; blocks odd payment requests.</span></figcaption></figure><figure><div class="phone"><div class="z">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px; background: #FFFDF8; color: #16181D; display: flex; flex-direction: column; gap: 14px; font-family: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', system-ui, sans-serif">
+  <a href="MyHome.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 20px; font-weight: 700">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    My home
+  </a>
+  <span style="font-size: 18px; font-weight: 700; color: #7A3E00; letter-spacing: 0.04em">DUE IN 12 DAYS</span>
+  <h1 style="margin: 0; font-size: 30px; line-height: 1.15">Your yearly life certificate</h1>
+  <p style="margin: 0; font-size: 22px; line-height: 1.3; color: #4A4F59">Your pension needs it by 30 November. Choose how:</p>
+  <button type="button" style="background: #0E5E5A; color: #FFFFFF; border: 0; border-radius: 22px; min-height: 88px; padding: 12px 18px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; text-align: left; cursor: pointer">
+    <span style="font-size: 23px; font-weight: 700">Do it with me now</span>
+    <span style="font-size: 17px; color: #D5ECE9">Face scan on this phone. Saathi guides each step aloud; about 5 minutes.</span>
+  </button>
+  <button type="button" style="background: #FFFFFF; color: #16181D; border: 2px solid #0E5E5A; border-radius: 22px; min-height: 88px; padding: 12px 18px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; text-align: left; cursor: pointer">
+    <span style="font-size: 23px; font-weight: 700">Someone comes home</span>
+    <span style="font-size: 17px; color: #4A4F59">Book a doorstep visit from [Bank] or India Post</span>
+  </button>
+  <button type="button" style="background: #FFFFFF; color: #16181D; border: 2px solid #0E5E5A; border-radius: 22px; min-height: 88px; padding: 12px 18px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; text-align: left; cursor: pointer">
+    <span style="font-size: 23px; font-weight: 700">Do it with Priya on video</span>
+    <span style="font-size: 17px; color: #4A4F59">She helps on a Saathi video call</span>
+  </button>
+  <div style="flex-grow: 1"></div>
+  <div style="background: #E3F1EF; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; color: #0E3F3C; font-size: 18px">
+    <span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>Last year: submitted 3 Nov</span>
+    <span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E5E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"></polyline></svg>Reminder set for next year</span>
+  </div>
+  <p style="margin: 0; font-size: 17px; line-height: 1.35; color: #4A4F59; text-align: center">Saathi helps with the steps. It never sees or asks for your OTP or bank PIN.</p>
+</div>
+</div></div><figcaption><b>5e · Pension life certificate</b><span>The yearly life certificate: guided face scan, doorstep visit, or help on video.</span></figcaption></figure></div></div></section></main><script>
+(function(){
+  var q=new URLSearchParams(location.search), b=document.body;
+  var sheets=[].slice.call(document.querySelectorAll('.sheet')), n=sheets.length, cur=1;
+  if(q.get('embed')==='1'){b.classList.add('embed','single');document.documentElement.style.background='#FFFFFF';b.style.background='#FFFFFF';}
+  if(q.get('view')==='single'){b.classList.add('single');}
+  var p=parseInt(q.get('page')||location.hash.replace('#p',''),10); if(p>=1&&p<=n)cur=p;
+  function fit(){
+    var single=b.classList.contains('single'), vw=window.innerWidth, vh=window.innerHeight;
+    sheets.forEach(function(s){
+      var w;
+      if(single){ var pad=b.classList.contains('embed')?0:(64+16); var avW=b.classList.contains('embed')?vw:vw-112; w=Math.min(avW,(vh-pad)*1600/1100,1600); s.style.width=w+'px'; }
+      else { s.style.width=''; w=s.getBoundingClientRect().width; }
+      s.firstElementChild.style.transform='scale('+(w/1600)+')';
+    });
+  }
+  function show(i){
+    cur=Math.max(1,Math.min(n,i));
+    document.getElementById('count').textContent=cur+' / '+n;
+    if(b.classList.contains('single')){ sheets.forEach(function(s,k){s.classList.toggle('on',k===cur-1);}); }
+    else { sheets[cur-1].scrollIntoView({behavior:'smooth',block:'start'}); }
+    if(history.replaceState&&!b.classList.contains('embed'))history.replaceState(null,'','#p'+cur);
+  }
+  document.getElementById('prev').onclick=document.getElementById('prev2').onclick=function(){show(cur-1);};
+  document.getElementById('next').onclick=document.getElementById('next2').onclick=function(){show(cur+1);};
+  document.getElementById('print').onclick=function(){window.print();};
+  var m=document.getElementById('mode');
+  function label(){m.textContent=b.classList.contains('single')?'Scroll all pages':'One page at a time';}
+  m.onclick=function(){b.classList.toggle('single');label();fit();show(cur);};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'){ if(b.classList.contains('single')){e.preventDefault();show(cur+1);} }
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){ if(b.classList.contains('single')){e.preventDefault();show(cur-1);} }
+  });
+  window.addEventListener('scroll',function(){
+    if(b.classList.contains('single'))return;
+    var mid=window.innerHeight/3;
+    for(var k=0;k<n;k++){var r=sheets[k].getBoundingClientRect(); if(r.top<=mid&&r.bottom>mid){cur=k+1;document.getElementById('count').textContent=cur+' / '+n;break;}}
+  },{passive:true});
+  window.addEventListener('resize',fit);
+  window.addEventListener('beforeprint',function(){sheets.forEach(function(s){s.firstElementChild.style.transform='none';});});
+  window.addEventListener('afterprint',fit);
+  label(); fit();
+  if(b.classList.contains('single')) show(cur); else { document.getElementById('count').textContent=cur+' / '+n; if(cur>1) sheets[cur-1].scrollIntoView(); }
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+</script></body></html>
